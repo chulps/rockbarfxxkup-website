@@ -207,12 +207,10 @@ const translations={
 };
 const languageNames={en:'EN',ja:'JP',ko:'한국어',th:'ไทย','zh-Hans':'中文'};
 const languageOrder=['en','ja','ko','th','zh-Hans'];
-function languageFromNavigator(){const locale=(navigator.language||'en').toLowerCase();if(locale.startsWith('ja'))return 'ja';if(locale.startsWith('ko'))return 'ko';if(locale.startsWith('th'))return 'th';if(locale.startsWith('zh'))return 'zh-Hans';return 'en';}
 function setLanguage(next,save=true){if(save){const route=next==='en'?'/':next==='zh-Hans'?'/zh-hans/':'/'+next+'/';if(location.pathname!==route){location.assign(route+location.hash);return;}}language=next;document.documentElement.lang=next==='zh-Hans'?'zh-Hans':next;document.querySelectorAll('[data-en][data-ja]').forEach(el=>{const source=el.dataset.en;el.innerHTML=next==='en'?source:(translations[next]?.[source]??(next==='ja'?el.dataset.ja:source));});copyStatus.textContent='';if(save){try{localStorage.setItem('fxxkup-language',next)}catch{}}if(carouselReady)updatePhotoLabels();refineIcons();}
 const pageLanguage=({'ja':'ja','ko':'ko','th':'th','zh-hans':'zh-Hans'})[location.pathname.split('/')[1]]||'en';
 let initialLanguage=pageLanguage;
 language=initialLanguage;refineIcons();
-document.querySelectorAll('[data-language]').forEach(link=>link.addEventListener('click',()=>{try{localStorage.setItem('fxxkup-language',link.dataset.language)}catch{}}));
 document.addEventListener('keydown',event=>{const menu=document.querySelector('.language-menu');if(event.key==='Escape'&&menu.open){menu.open=false;menu.querySelector('summary').focus();}});
 document.addEventListener('click',event=>{const menu=document.querySelector('.language-menu');if(!menu.contains(event.target))menu.open=false;});
 document.querySelectorAll('[data-filter]').forEach(button=>button.addEventListener('click',()=>{document.querySelectorAll('[data-filter]').forEach(b=>{b.classList.toggle('active',b===button);b.setAttribute('aria-pressed',b===button?'true':'false')});document.querySelectorAll('[data-category]').forEach(card=>card.hidden=button.dataset.filter!=='all'&&card.dataset.category!==button.dataset.filter)}));

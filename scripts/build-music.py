@@ -104,6 +104,7 @@ for lang in LANGUAGES:
     ga = etree.Element("script")
     ga.text = "window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){dataLayer.push(arguments);};if(['rockbarfxxkup.com','www.rockbarfxxkup.com'].includes(location.hostname)){gtag('js',new Date());gtag('config','G-JPYT9JRWBT',{allow_google_signals:false,allow_ad_personalization_signals:false});const analyticsScript=document.createElement('script');analyticsScript.async=true;analyticsScript.src='https://www.googletagmanager.com/gtag/js?id=G-JPYT9JRWBT';document.head.appendChild(analyticsScript);}"
     head.insert(0, ga)
+    etree.SubElement(head, "script", src="/language.js", defer="defer")
     etree.SubElement(head, "script", src="/analytics.js", defer="defer")
     title_node.text = title
     font = head.xpath('link[contains(@href,"fonts.googleapis.com")]')

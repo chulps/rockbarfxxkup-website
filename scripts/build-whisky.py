@@ -343,6 +343,7 @@ def render_page(config, inventory, menu_urls):
 <html lang="{escape(code, quote=True)}">
 <head>
 <meta charset="UTF-8">
+<script src="/language.js" defer></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#161414">
 <title>{title}</title>
